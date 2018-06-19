@@ -1,6 +1,6 @@
 ![](http://o7spigzvd.bkt.clouddn.com/aos-logo-hd-vertical.png)
 ==============================================================
 
-- **[Tutorial](Quick-Start)**
-- **[Hardware](AliOS-Things-Hardware)**
-- **[Porting Guide](AliOS-Things-Porting-Guide)**
+- **[Tutorial](AliOS-Things-Linux-Edition-Quick-Start)**
+- **[CPUs Support](AliOS-Things-Linux-Edition-Hardware-Support)**
+- **[Porting Guide](AliOS-Things-Linux-Edition-Porting-Guide)**
