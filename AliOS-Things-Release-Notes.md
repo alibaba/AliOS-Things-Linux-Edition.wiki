@@ -6,7 +6,7 @@
 
 AliOS Things Linux Edition based on the Yocto Project is a Linux distribution, which is designed to support IoT device development.
 
-This release of AliOS Things Linux Edition is the first public version.
+This release of AliOS Things Linux Edition is the first public version. It includes the following features:
 
 **Security**
 
