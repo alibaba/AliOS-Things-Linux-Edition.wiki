@@ -11,3 +11,5 @@ This release of AliOS Things Linux Edition is the first public version.
 **Security**
 
 **Virtulization**
+
+**Midware**
