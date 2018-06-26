@@ -6,15 +6,15 @@
 
 **Abstract**
 
-AliOS Things Linux Edition (AliOS for short) is an open-source operating system (OS) for Internet of Things (IoT) released by Alibaba Group.
+AliOS Things Linux Edition is an open-source operating system (OS) for Internet of Things (IoT) released by Alibaba Group.
 
-Based on Yocto Project, AliOS is tailored for IoT devices and has powerful features that support IoT device development.
+Based on Yocto Project, AliOS Things Linux Edition is tailored for IoT devices and has powerful features that support IoT device development.
 
-This release of AliOS is the first public version. Features involved are listed as follows,
+This release of AliOS Things Linux Edition is the first public version. Features involved are listed as follows,
 
 **Security**
 
-AliOS is designed to provide high security for IoT devices. In this version, following security features are provided.
+AliOS Things Linux Edition is designed to provide high security for IoT devices. In this version, following security features are provided.
 
 * **_Secure boot_** provides integrity protection for bootloader and kernel since system bootup. Only bootloader and kernel signed by the trusted key can boot, and it also provides tamper-proofing protection for bootloader and kernel.
 
