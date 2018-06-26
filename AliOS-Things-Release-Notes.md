@@ -1,6 +1,6 @@
 **Release Date: 2018.06**
 
-**Release Version: 1.1**
+**Release Version: 1.1.0**
 
 ------
 
