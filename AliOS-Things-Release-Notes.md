@@ -10,7 +10,7 @@ AliOS Things Linux Edition is an open-source operating system (OS) for Internet 
 
 Based on Yocto Project, AliOS Things Linux Edition is tailored for IoT devices and has powerful features that support IoT device development.
 
-This release of AliOS Things Linux Edition is the first public version. Features involved are listed as follows,
+This release of AliOS Things Linux Edition is the first public version. Features involved are listed as follows:
 
 **Security**
 
@@ -41,3 +41,17 @@ KVM-Virtualization and  Containerization Technology are supported. 
 * **_KVM_**(Kernel-based Virtual Machine) is a virtualization infrastructure for Linux on hardware containing virtualization extensions, which turns the Linux kernel itself into a hypervisor. A wide variety of guest operating systems can  work with KVM.  To enable KVM support, "kvm" option should be added into DISTRO_FEATRUES. QEMU is provided as a userspace KVM virtual  machine tool, which supports varieties of operating systems acting as guests. KVMTool, a lightweight userspace tool is also provided, while it only support  Linux guest.  
 
 * **_Containerization_** is an operating-system-level virtualization method for deploying and running distributed applications without launching an entire VM for each application. Instead, multiple isolated systems, called containers, run on a single host and access a single  kernel. To enable container support, "container" option should be added into DISTRO_FEATRUES. Docker, based on Moby project, is provided as a container tool. It utilizes the resource isolation features of the Linux kernel  such as cgroups and kernel namespaces, and also a union-capable filesystem, for example, OverlayFS, to allow independent "containers" to  run within a single Linux instance, avoiding the overhead of starting and maintaining virtual machines.  
+
+**Hardware**
+
+AliOS Things Linux Edition supports the following hardware platforms:
+
+* Intel Generic
+
+* Raspberry Pi 3 Model B
+
+* NXP LS1043A-RDB
+
+* Rockchip RK3308
+
+* VIA ARTiGO A820
