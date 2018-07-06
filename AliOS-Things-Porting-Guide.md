@@ -10,10 +10,6 @@ The intent of this document is to tell you **_what to follow_** when porting **_
 - **_glibc-2.24_**(meta-core/meta-base/recipes-core/glibc/glibc_2.24.bb)
 - **_gcc-6.3_**(meta-yp/meta/recipes-devtools/gcc/libgcc_6.3.bb)
 
-**FOTA**
-
-**uMesh**
-
 **Directory Structure**
 
 | DIR | DESCR | Remarks |
