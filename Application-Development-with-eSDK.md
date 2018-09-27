@@ -1,7 +1,7 @@
 使用Extensible SDK(eSDK)开发应用程序，以下步骤基于Ubuntu 16.04 x86_64系统测试通过。
 
-## 准备开发环境
-### 安装eSDK
+## 开发环境准备
+### eSDK安装
 eSDK为特定的镜像提供交叉开发工具链、头文件和库、环境配置脚本，以及与yocto环境适配的devtool工具。
 以下eSDK运行在x86_64开发环境中，请选择**右键->链接另存为**下载相应的安装脚本：
 * [For qemux86-64](http://alios-things-linuxsdk.oss-cn-shanghai.aliyuncs.com/alios-glibc-x86_64-core-image-minimal-core2-64-toolchain-ext-1.2.0.sh)
@@ -15,7 +15,7 @@ $ chmod +x ./alios-glibc-x86_64-core-image-minimal-core2-64-toolchain-ext-1.2.0.
 $ ./alios-glibc-x86_64-core-image-minimal-core2-64-toolchain-ext-1.2.0.sh
 ```
 
-### 设置eSDK环境
+### eSDK环境设置
 运行配置脚本配置SDK环境：
 ```sh
 $ cd ~/alios_sdk
@@ -94,7 +94,7 @@ $ devtool add cmake-demo https://code.aliyun.com/alios-things/linux-demo-cmake.g
 $ devtool add autotools-demo https://code.aliyun.com/alios-things/linux-demo-autotools.git
 ```
 ### 构建应用
-在添加应用之后，你可以通过`devtool build`命令对应用进行构建，或者通过`devtool build-image`直接构建包含应用的完整镜像。
+在添加应用之后，可以通过`devtool build`命令对应用进行构建，或者通过`devtool build-image`直接构建包含应用的完整镜像。
 ```sh
 # 构建应用本身
 $ devtool build demo
@@ -104,7 +104,7 @@ $ devtool build-image [ core-image-minimal | rpi-hwup-image ]
 如果源码位于本地目录，eSDK会直接在原有目录下进行构建；而对于远程仓库，eSDK会将源码下载到`alios_sdk/workspace/sources`目录下进行构建。eSDK会在目录下建立`/oe-logs`文件夹，它包含了构建中每个步骤的日志。
 
 ### 下载应用
-如果设备或qemu虚拟机上运行有sshd，你可以通过`devtool`直接下载应用：
+如果设备或qemu虚拟机上运行有sshd，可以通过`devtool`直接下载应用：
 ```sh
 # 下载应用
 $ devtool deploy-target -s demo root@192.168.7.2
@@ -113,7 +113,7 @@ $ devtool undeploy-target -s demo root@192.168.7.2
 ```
 
 ### 调试应用
-你可以通过eSDK提供的cross-debugger对应用进行远程调试。
+可以通过eSDK提供的cross-debugger对应用进行远程调试。
 首先，在target上启动gdbserver：
 ```sh
 $ gdbserver 192.168.7.2:2345 demo
@@ -129,7 +129,7 @@ gdb$ continue
 
 ## 基于Eclipse开发应用
 
-### 安装Eclipse IDE
+### Eclipse IDE安装
 
 安装必须的组件
 ```sh
@@ -141,14 +141,14 @@ $ sudo apt install default-jre xterm rpcbind
 OPTIONS="-i -w"
 ```
 
-下载 [eclipse for AliOS Things](http://alios-things-linuxsdk.oss-cn-shanghai.aliyuncs.com/eclipse-alios-things.tar.gz)
+下载 [Eclipse for AliOS Things](http://alios-things-linuxsdk.oss-cn-shanghai.aliyuncs.com/eclipse-alios-things.tar.gz)
 
-解压eclipse
+解压Eclipse
 ```sh
 $ tar xf eclipse-alios-things.tar.gz
 ```
 
-### 运行eclipse
+### 运行Eclipse
 运行脚本设置SDK的环境变量：
 
 ```sh
@@ -159,13 +159,13 @@ $ source environment-setup-core2-64-alios-linux
 ```sh
 $ sudo service portmap restart
 ```
-启动eclipse IDE
+启动Eclipse IDE
 ```
 $ cd ~/eclipse
 $ ./eclipse
 ```
 
-### 设置eclipse SDK
+### Eclipse SDK设置
  - 选择`Window`里面的`preference`，再在左侧列表选择`Yocto project SDK`。
  - 在`Cross Compiler Options`中选择`Standalone prebuilt toolchain`。
  - `Toolchain Root Location` 设置为eSDK安装目录，默认安装目录是~/alios_sdk。
@@ -196,9 +196,9 @@ $ ./eclipse
 - 点击`Debug`就会进去调试界面，支持断点，变量跟踪和单步等常见的调试功能
 
 ### 远程运行应用
-在`Run`里面选择Run Configurations...，然后展开左侧的`C/C++ Remote Application`， 可以看到一个gdb_xxxx_alios_linux的列表项，选择[连接配置](#连接配置)里面配置好的连接。选择后点击`Run`就可以在target上启动应用，并可以在eclipse看到应用的打印输出。
+在`Run`里面选择Run Configurations...，然后展开左侧的`C/C++ Remote Application`， 可以看到一个gdb_xxxx_alios_linux的列表项，选择[连接配置](#连接配置)里面配置好的连接。选择后点击`Run`就可以在target上启动应用，并可以在Eclipse看到应用的打印输出。
 #### 添加Eclipse工程到构建系统
-通过`devtool`把eclipse开发的应用添加到image中
+通过`devtool`把Eclipse开发的应用添加到image中
 ```sh
 $ devtool add demo ~/eclipse_workspace/demo
 $ devtool build demo
@@ -207,11 +207,11 @@ $ devtool build-image [image-name]
 提示：要确保CMake或者Autotool中设置的安装路径是绝对路径。
 
 
-## 使用Linkkit开发物联网应用
-目前，AliOS Things Linux Edition的eSDK已经集成了linkkit，你可以通过调用其API与物联网平台连接。本文中所使用的物联网平台是于2018-09-18发布的版本。
+## IoT应用开发示例
+本文提供了一个示例程序，它依赖于eSDK内置的[Linkkit](https://code.aliyun.com/edward.yangx/public-docs/wikis/user-guide/Linkkit_User_Manual)库，能连接阿里云的物联网平台，并进行数据的发送、接收。
 
-### 在物联网平台上创建产品和设备
-为了让设备连接到阿里云，你需要首先在物联网平台上创建产品和设备。首先进入阿里云[IoT首页](https://iot.aliyun.com/)，点击产品中的**物联网平台**并开通：
+### 创建产品和设备
+为了让设备连接到阿里云，需要首先在物联网平台上创建产品和设备。首先进入阿里云[IoT首页](https://iot.aliyun.com/)，点击产品中的**物联网平台**并开通(以下图片示例来自2018-09-18之前发布的物联网平台)：
 
 ![img](https://img.alicdn.com/tfs/TB1kKa_dwDqK1RjSZSyXXaxEVXa-1920-392.png)
 
@@ -241,16 +241,14 @@ $ devtool build-image [image-name]
 
 ### 开发应用
 
-本文提供了一个示例程序，它依赖于eSDK内置的linkkit库，能连接阿里云的物联网平台，并进行数据的发送、接收。
-
 #### 基于devtool进行开发
 首先，通过`devtool add`指令将示例程序添加到eSDK的工作目录中：
 
 ```sh
-$ devtool add link-demo http://gitlab.alibaba-inc.com/benxi.lbx/link-demo.git
+$ devtool add link-demo https://code.aliyun.com/alios-things/linux-demo-linkkit.git
 ```
 
-该程序依赖于linkkit库，因此你首先要对它的recipe进行修改，告诉eSDK这个程序依赖于linkkit：
+该程序依赖于linkkit库，因此首先要对它的recipe进行修改，告诉eSDK这个程序依赖于linkkit：
 
 ```sh
 $ devtool edit-recipe link-demo
@@ -262,11 +260,11 @@ $ devtool edit-recipe link-demo
 DEPENDS = "linkkit"
 ```
 
-现在，对/workspace目录中的源码进行修改，将`~/alios_sdk/workspace/sources/link-demo/link-demo.c`文件中默认的**三元组**替换为你在物联网平台上获取的**三元组**：
+现在，对/workspace目录中的源码进行修改，将`~/alios_sdk/workspace/sources/link-demo/link-demo.c`文件中默认的**三元组**替换为在物联网平台上获取的**三元组**：
 
 ![img](https://img.alicdn.com/tfs/TB1SmvbdrvpK1RjSZFqXXcXUVXa-1920-252.png)
 
-接下来，你可以对示例程序进行构建，并将它下载到设备上：
+接下来，可以对示例程序进行构建，并将它下载到设备上：
 
 ```sh
 # 构建示例程序
@@ -280,7 +278,7 @@ $ devtool deploy-target -s link-demo root@192.168.7.2
 
 [基于devtool开发Linkkit应用演示](https://v.youku.com/v_show/id_XMzgzODkyODMxMg==.html)
 
-#### 基于eclipse IDE进行开发
+#### 基于Eclipse IDE进行开发
 首先，创建一个基于CMAKE的SDK项目：
 
 ![img](https://img.alicdn.com/tfs/TB1gCLadpzqK1RjSZFzXXXjrpXa-1435-697.png)
@@ -290,22 +288,22 @@ $ devtool deploy-target -s link-demo root@192.168.7.2
 
 ![img](https://img.alicdn.com/tfs/TB1yK6cdAvoK1RjSZFwXXciCFXa-1440-301.png)
 
-随后，将link-demo.c中的三元组替换为你在物联网平台上获取的三元组：
+随后，将link-demo.c中的三元组替换为在物联网平台上获取的三元组：
 
 ![img](https://img.alicdn.com/tfs/TB1kC_ddsfpK1RjSZFOXXa6nFXa-1440-444.png)
 
 右键点击导航栏中的link-demo，并选择Build Project，对应用进行构建。
-现在，点击Run选项卡->Run Configurations进行配置。通过设置Connection选项，你可以远程执行应用：
+现在，点击Run选项卡->Run Configurations进行配置。通过设置Connection选项，可以远程执行应用：
 
 ![img](https://img.alicdn.com/tfs/TB14ZzadwHqK1RjSZFPXXcwapXa-1920-1080.png)
 
-你还可以点击Debugger选项卡->Debug Configurations进行配置，并进行远程调试：
+还可以点击Debugger选项卡->Debug Configurations进行配置，并进行远程调试：
 
 ![img](https://img.alicdn.com/tfs/TB1NNe.dCrqK1RjSZK9XXXyypXa-1920-1080.png)
 
 [基于Eclipse IDE开发Linkkit应用演示](https://v.youku.com/v_show/id_XMzgzODkyMDEzNg==.html)
 
 #### 查看云端日志
-示例程序在执行时，会连接到阿里云并进行数据的接收和发送。在物联网平台，你可以看到相关的日志：
+示例程序在执行时，会连接到阿里云并进行数据的接收和发送。在物联网平台，可以看到相关的日志：
 
 ![img](https://img.alicdn.com/tfs/TB1_YC9dCzqK1RjSZPxXXc4tVXa-1920-609.png)
