@@ -166,9 +166,9 @@ $ ./eclipse
  - 选择`Window -> Preference`，在左侧列表中选择`Yocto project SDK`；
  - 在`Cross Compiler Options`中选择`Standalone prebuilt toolchain`；
  - 将`Toolchain Root Location` 设置为eSDK安装目录，默认安装目录为~/alios_sdk；
- - 将`Sysroot Location` 设置为<SDK install dir>/tmp/sysroots/<MACHINE>；
+ - 将`Sysroot Location` 设置为`<SDK install dir>/tmp/sysroots/<MACHINE>`；
  - 前两项设置完成后下拉`Target Architecture`设置相应的ARCH；
- - 设置Target Options，选择使用模拟器还是使用真实的硬件。选择使用Qemu模拟器需要指定kernel二进制文件的地址。kernel二进制文件位于tmp/deploy/images/<MACHINE>目录，文件名为bzImage-<MACHINE>.bin。
+ - 设置Target Options，选择使用模拟器还是使用真实的硬件。选择使用Qemu模拟器需要指定kernel二进制文件的地址。kernel二进制文件位于`tmp/deploy/images/<MACHINE>`目录，文件名为`bzImage-<MACHINE>.bin`。
 
 ### Eclipse IDE创建应用工程
 #### 创建Autotool工程
@@ -193,7 +193,7 @@ $ ./eclipse
 - 点击`Debug`就会进去调试界面，支持断点，变量跟踪和单步等常见的调试功能
 
 ### 远程运行应用
-在`Run`里面选择Run Configurations...，然后展开左侧的`C/C++ Remote Application`， 可以看到一个gdb_xxxx_alios_linux的列表项，选择[连接配置](#连接配置)里面配置好的连接。选择后点击`Run`就可以在target上启动应用，并可以在Eclipse看到应用的打印输出。
+在`Run`里面选择Run Configurations...，然后展开左侧的`C/C++ Remote Application`， 可以看到一个gdb_xxxx_alios_linux的列表项，选择上一节[连接配置](#连接配置)里面配置好的连接。选择后点击`Run`就可以在target上启动应用，并可以在Eclipse看到应用的打印输出。
 #### 添加Eclipse工程到构建系统
 通过`devtool`把Eclipse开发的应用添加到image中
 ```sh
