@@ -127,7 +127,7 @@ gdb$ break main
 gdb$ continue
 ```
 
-## 基于eclipse IDE开发应用
+## 基于Eclipse开发应用
 
 ### 安装Eclipse IDE
 
@@ -207,7 +207,7 @@ $ devtool build-image [image-name]
 提示：要确保CMake或者Autotool中设置的安装路径是绝对路径。
 
 
-## 基于Linkkit开发物联网应用
+## 使用Linkkit开发物联网应用
 目前，AliOS Things Linux Edition的eSDK已经集成了linkkit，你可以通过调用其API与物联网平台连接。本文中所使用的物联网平台是于2018-09-18发布的版本。
 
 ### 在物联网平台上创建产品和设备
