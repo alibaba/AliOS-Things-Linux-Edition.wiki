@@ -6,5 +6,5 @@
 - **[3 Application Development with eSDK](Application-Development-with-eSDK)**
   - **[3.1 开发环境准备](Application-Development-with-eSDK#开发环境准备)**
   - **[3.2 基于devtool开发应用](Application-Development-with-eSDK#基于devtool开发应用)**
-  - **[3.3 基于Eclipse开发应用](Application-Development-with-eSDK#基于Eclipse开发应用)**
-  - **[3.4 IoT应用开发示例](Application-Development-with-eSDK#IoT应用开发示例)**
+  - **[3.3 基于Eclipse开发应用](Application-Development-with-eSDK#基于eclipse开发应用)**
+  - **[3.4 IoT应用开发示例](Application-Development-with-eSDK#iot应用开发示例)**
