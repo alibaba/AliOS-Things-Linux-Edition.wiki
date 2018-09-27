@@ -1,10 +1,9 @@
-## 使用Extensible SDK(eSDK)开发应用程序
+使用Extensible SDK(eSDK)开发应用程序，以下步骤基于Ubuntu 16.04 x86_64系统测试通过。
 
-以下步骤基于Ubuntu 16.04 x86_64系统测试通过。
-
+## 准备开发环境
 ### 安装eSDK
 eSDK为特定的镜像提供交叉开发工具链、头文件和库、环境配置脚本，以及与yocto环境适配的devtool工具。
-以下eSDK运行在x86_64开发环境中，请根据需要下载相应的安装脚本：
+以下eSDK运行在x86_64开发环境中，请选择**右键->链接另存为**下载相应的安装脚本：
 * [For qemux86-64](http://alios-things-linuxsdk.oss-cn-shanghai.aliyuncs.com/alios-glibc-x86_64-core-image-minimal-core2-64-toolchain-ext-1.2.0.sh)
 * [For qemuarm64](http://alios-things-linuxsdk.oss-cn-shanghai.aliyuncs.com/alios-glibc-x86_64-core-image-minimal-aarch64-toolchain-ext-1.2.0.sh)
 * [For Raspberrypi 64bit](http://alios-things-linuxsdk.oss-cn-shanghai.aliyuncs.com/alios-glibc-x86_64-rpi-hwup-image-aarch64-toolchain-ext-1.2.0.sh)
@@ -16,7 +15,7 @@ $ chmod +x ./alios-glibc-x86_64-core-image-minimal-core2-64-toolchain-ext-1.2.0.
 $ ./alios-glibc-x86_64-core-image-minimal-core2-64-toolchain-ext-1.2.0.sh
 ```
 
-#### 设置eSDK环境
+### 设置eSDK环境
 运行配置脚本配置SDK环境：
 ```sh
 $ cd ~/alios_sdk
@@ -28,19 +27,25 @@ $ devtool build-image [core-image-minimal | rpi-hwup-image]
 ```
 构建生成的镜像位于alios_sdk/tmp/deploy/images目录下
 
-解压可以用于qemu的Rootfs，如果不使用qemu，则跳过这一步：
+启动Qemu，运行构建生成的镜像，以qemux86-64为例：
 ```sh
-runqemu-extract-sdk tmp/deploy/images/qemux86-64/core-image-minimal-qemux86-
+$ runqemu qemux86-64 nographic slirp
+```
+
+为Eclipse解压可以用于qemu的Rootfs，如果不使用Eclipse + qemu，则跳过这一步：
+```sh
+$ runqemu-extract-sdk tmp/deploy/images/qemux86-64/core-image-minimal-qemux86-
 64.tar.bz2 MY_QEMU_ROOTFS
 ```
 
-### 基于devtool开发应用
-#### 添加应用
+## 基于devtool开发应用
+### 添加应用
 在基于eSDK开发应用时，首先需要通过`devtool add`命令添加应用。该命令会根据应用的源码，生成用于指导其构建过程的`recipe`。用户可以添加本地目录或远程仓库中的源码：
 
 ```sh
 # 添加本地源码
 $ devtool add demo ./demo
+
 Or:
 # 添加远程仓库中的源码
 $ devtool add demo https://code.aliyun.com/alios-things/linux-demo.git
@@ -83,12 +88,12 @@ EXTRA_OEMAKE += "'DESTDIR=${D}'"
 用户可以通过下面的例子来研究`devtool add`为不同构建系统生成的recipe。
 ```sh
 # 添加基于cmake的应用
-devtool add cmake-demo https://code.aliyun.com/alios-things/linux-demo-cmake.git
+$ devtool add cmake-demo https://code.aliyun.com/alios-things/linux-demo-cmake.git
 
 # 添加基于autotools的应用
-devtool add autotools-demo https://code.aliyun.com/alios-things/linux-demo-autotools.git
+$ devtool add autotools-demo https://code.aliyun.com/alios-things/linux-demo-autotools.git
 ```
-#### 构建应用
+### 构建应用
 在添加应用之后，你可以通过`devtool build`命令对应用进行构建，或者通过`devtool build-image`直接构建包含应用的完整镜像。
 ```sh
 # 构建应用本身
@@ -98,7 +103,7 @@ $ devtool build-image [ core-image-minimal | rpi-hwup-image ]
 ```
 如果源码位于本地目录，eSDK会直接在原有目录下进行构建；而对于远程仓库，eSDK会将源码下载到`alios_sdk/workspace/sources`目录下进行构建。eSDK会在目录下建立`/oe-logs`文件夹，它包含了构建中每个步骤的日志。
 
-#### 下载应用
+### 下载应用
 如果设备或qemu虚拟机上运行有sshd，你可以通过`devtool`直接下载应用：
 ```sh
 # 下载应用
@@ -107,7 +112,7 @@ $ devtool deploy-target -s demo root@192.168.7.2
 $ devtool undeploy-target -s demo root@192.168.7.2
 ```
 
-#### 调试应用
+### 调试应用
 你可以通过eSDK提供的cross-debugger对应用进行远程调试。
 首先，在target上启动gdbserver：
 ```sh
@@ -122,9 +127,9 @@ gdb$ break main
 gdb$ continue
 ```
 
-### 基于eclipse IDE开发应用
+## 基于eclipse IDE开发应用
 
-#### 安装Eclipse IDE
+### 安装Eclipse IDE
 
 安装必须的组件
 ```sh
@@ -143,7 +148,7 @@ OPTIONS="-i -w"
 $ tar xf eclipse-alios-things.tar.gz
 ```
 
-#### 运行eclipse
+### 运行eclipse
 运行脚本设置SDK的环境变量：
 
 ```sh
@@ -160,7 +165,7 @@ $ cd ~/eclipse
 $ ./eclipse
 ```
 
-#### 设置eclipse SDK
+### 设置eclipse SDK
  - 选择`Window`里面的`preference`，再在左侧列表选择`Yocto project SDK`。
  - 在`Cross Compiler Options`中选择`Standalone prebuilt toolchain`。
  - `Toolchain Root Location` 设置为eSDK安装目录，默认安装目录是~/alios_sdk。
@@ -168,45 +173,45 @@ $ ./eclipse
  - 前两项设置完成就可以下拉`Target Architecture`设置相应的ARCH。
  - 设置Target Options，选择使用模拟器还是使用真实的硬件。选择使用qemu模拟器需要指定kernel二进制文件的地址。kernel二进制文件位于tmp/deploy/images/[machine]目录，文件名为bzImage-[machine].bin。
 
-#### Eclipse IDE创建应用程序工程
-##### 创建Autotool工程
+### Eclipse IDE创建应用程序工程
+#### 创建Autotool工程
  - 打开`File`，选择`New`，再选择`C project`。 展开`Yocto Project SDK Autotools project`。
  - 选择`Hello world ANSI C Autotools Project`创建工程。工程创建完毕后再在左侧的列表框就可以看见，左键点击工程名，选择 `Reconfigure project`。
  - 在project menu中点击`Build Project`，完成对工程的编译。
 
-##### 创建cmake工程
+#### 创建cmake工程
  - 打开`File`，选择`New`，再选择`C project`。 展开`Yocto Project SDK CMake Project`。
  - 选择`Hello world C CMake Project Project`创建工程。工程创建完毕后再在左侧的列表框就可以看见。
  - 在`project`中点击`Build Project`，完成对工程的编译。
 
-#### 使用Eclipse IDE进行下载和调试
-##### 启动qemu模拟器
+### 使用Eclipse IDE进行下载和调试
+#### 启动qemu模拟器
 如果Target是真实硬件这部可以忽略。选择`Run`里面的`External Tools`, 在选择`Externel Tools  Configurations`。选择左侧`program`下的配置，对Main选项卡下的Arguments进行配置,将runqemu的第二参数修改为[SDK install dir]/MY_QEMU_ROOTFS/。可以增加一些优化参数比如加上`nographic`，`kvm`。保存后点击run就可以启动qemu模拟器。
-##### 连接配置
+#### 连接配置
 在`Run`里面选择Debug Configurations...，然后展开左侧的`C/C++ Remote Application`， 可以看到一个gdb_xxxx_alios_linux的列表项，选择后再在右侧的main选项卡中进行设置，新建一个SSH连接，配置好Target IP地址和用户名密码保存。
-##### 配置GDB进行调试
+#### 配置GDB进行调试
 - 切换到Debugger选项卡，选择toolchain中的gdb作为调试工具，位于tmp/sysroots/x86_64/usr/bin/xxxx-alios-linux目录。
 - 点击`Search Project`,编译输出的可执行文件
 - 设置`Remote Absolute File Path for C/C++ Application`，指定应用程序的下载位置。
 - 点击`Debug`就会进去调试界面，支持断点，变量跟踪和单步等常见的调试功能
 
-##### 远程运行应用
+### 远程运行应用
 在`Run`里面选择Run Configurations...，然后展开左侧的`C/C++ Remote Application`， 可以看到一个gdb_xxxx_alios_linux的列表项，选择[连接配置](#连接配置)里面配置好的连接。选择后点击`Run`就可以在target上启动应用，并可以在eclipse看到应用的打印输出。
 #### 添加Eclipse工程到构建系统
 通过`devtool`把eclipse开发的应用添加到image中
 ```sh
-devtool add demo ~/eclipse_workspace/demo
-devtool build demo
-devtool build-image [image-name]
+$ devtool add demo ~/eclipse_workspace/demo
+$ devtool build demo
+$ devtool build-image [image-name]
 ```
 提示：要确保CMake或者Autotool中设置的安装路径是绝对路径。
 
 
-### 基于eSDK开发应用并连接到物联网平台
+## 基于Linkkit开发物联网应用
 目前，AliOS Things Linux Edition的eSDK已经集成了linkkit，你可以通过调用其API与物联网平台连接。本文中所使用的物联网平台是于2018-09-18发布的版本。
 
-#### 在物联网平台上创建产品和设备
-为了让设备连接到阿里云，你需要首先在物联网平台上创建产品和设备。首先进入阿里云IoT首页，点击产品中的**物联网平台**并开通：
+### 在物联网平台上创建产品和设备
+为了让设备连接到阿里云，你需要首先在物联网平台上创建产品和设备。首先进入阿里云[IoT首页](https://iot.aliyun.com/)，点击产品中的**物联网平台**并开通：
 
 ![img](https://img.alicdn.com/tfs/TB1kKa_dwDqK1RjSZSyXXaxEVXa-1920-392.png)
 
@@ -234,21 +239,21 @@ devtool build-image [image-name]
 
 ![img](https://img.alicdn.com/tfs/TB1I7y9dCzqK1RjSZFLXXcn2XXa-1920-908.png)
 
-#### 开发应用
+### 开发应用
 
 本文提供了一个示例程序，它依赖于eSDK内置的linkkit库，能连接阿里云的物联网平台，并进行数据的发送、接收。
 
-##### 基于devtool进行开发
+#### 基于devtool进行开发
 首先，通过`devtool add`指令将示例程序添加到eSDK的工作目录中：
 
 ```sh
-devtool add link-demo http://gitlab.alibaba-inc.com/benxi.lbx/link-demo.git
+$ devtool add link-demo http://gitlab.alibaba-inc.com/benxi.lbx/link-demo.git
 ```
 
 该程序依赖于linkkit库，因此你首先要对它的recipe进行修改，告诉eSDK这个程序依赖于linkkit：
 
 ```sh
-devtool edit-recipe link-demo
+$ devtool edit-recipe link-demo
 ```
 
 在link-demo_git.bb文件中加上：
@@ -273,7 +278,9 @@ $ devtool deploy-target -s link-demo root@192.168.7.2
 
 ![img](https://img.alicdn.com/tfs/TB1pAPbdsfpK1RjSZFOXXa6nFXa-2880-1800.png)
 
-##### 基于eclipse IDE进行开发
+[基于devtool开发Linkkit应用演示](https://v.youku.com/v_show/id_XMzgzODkyODMxMg==.html)
+
+#### 基于eclipse IDE进行开发
 首先，创建一个基于CMAKE的SDK项目：
 
 ![img](https://img.alicdn.com/tfs/TB1gCLadpzqK1RjSZFzXXXjrpXa-1435-697.png)
@@ -296,7 +303,9 @@ $ devtool deploy-target -s link-demo root@192.168.7.2
 
 ![img](https://img.alicdn.com/tfs/TB1NNe.dCrqK1RjSZK9XXXyypXa-1920-1080.png)
 
-#### 云端的日志
+[基于Eclipse IDE开发Linkkit应用演示](https://v.youku.com/v_show/id_XMzgzODkyMDEzNg==.html)
+
+#### 查看云端日志
 示例程序在执行时，会连接到阿里云并进行数据的接收和发送。在物联网平台，你可以看到相关的日志：
 
 ![img](https://img.alicdn.com/tfs/TB1_YC9dCzqK1RjSZPxXXc4tVXa-1920-609.png)
