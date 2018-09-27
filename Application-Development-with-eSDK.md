@@ -16,14 +16,14 @@ $ ./alios-glibc-x86_64-core-image-minimal-core2-64-toolchain-ext-1.2.0.sh
 ```
 
 ### eSDK环境设置
-运行配置脚本配置SDK环境：
+导入环境变量，配置eSDK环境：
 ```sh
 $ cd ~/alios_sdk
 $ source environment-setup-core2-64-alios-linux
 ```
 构建用于应用开发的镜像：
 ```sh
-$ devtool build-image [core-image-minimal | rpi-hwup-image]
+$ devtool build-image [ core-image-minimal | rpi-hwup-image ]
 ```
 构建生成的镜像位于alios_sdk/tmp/deploy/images目录下
 
@@ -32,7 +32,7 @@ $ devtool build-image [core-image-minimal | rpi-hwup-image]
 $ runqemu qemux86-64 nographic slirp
 ```
 
-为Eclipse解压可以用于qemu的Rootfs，如果不使用Eclipse + qemu，则跳过这一步：
+为Eclipse解压用于启动Qemu的Rootfs，如果不使用Eclipse + Qemu，则跳过这一步：
 ```sh
 $ runqemu-extract-sdk tmp/deploy/images/qemux86-64/core-image-minimal-qemux86-
 64.tar.bz2 MY_QEMU_ROOTFS
@@ -40,7 +40,7 @@ $ runqemu-extract-sdk tmp/deploy/images/qemux86-64/core-image-minimal-qemux86-
 
 ## 基于devtool开发应用
 ### 添加应用
-在基于eSDK开发应用时，首先需要通过`devtool add`命令添加应用。该命令会根据应用的源码，生成用于指导其构建过程的`recipe`。用户可以添加本地目录或远程仓库中的源码：
+基于eSDK开发应用时，首先需要通过`devtool add`命令添加应用。该命令会根据应用源码，生成指导应用构建过程的`recipe`。用户可以添加本地目录或远程仓库中的源码：
 
 ```sh
 # 添加本地源码
@@ -56,9 +56,9 @@ $ devtool edit-recipe demo
 ```
 
 #### 添加基于Makefile的应用
-用户在撰写Makefile时，需要考虑交叉编译的问题（例如使用`CC`变量而非直接地使用`gcc`）。撰写基于Makefile的应用时，需要注意几点：
+用户在撰写Makefile时，需要考虑交叉编译的问题（例如使用`CC`变量而非直接使用`gcc`）。撰写基于Makefile的应用时，需要注意几点：
 
-- 在Makefile应该通过变量表示工具链和路径，避免硬编码。常用于Makefile的环境变量包括：
+- 应当通过变量引用工具链和相关路径，避免硬编码。常用于Makefile的环境变量包括：
 
 ```Makefile
       AS：指定汇编器
@@ -73,19 +73,18 @@ CXXFLAGS：指定C++编译器的编译选项
       RM：指定用来移除文件的命令
 ```
 - eSDK会自动地对编译中的标准变量（例如`CC`,`CFLAGS`）进行设置，这些变量会传递给Makefile。
-- 在Makefile中利用“=”进行赋值会覆盖eSDK设置的变量。如果需要设置默认值，可以通过“?=”符号进行赋值。向Makefile中传递变量可以通过在recipe中设置EXTRA_OEMAKE或PACKAGECONFIG_CONFARGS变量实现。
+- 在Makefile中使用“=”进行赋值会覆盖eSDK设置的环境变量。如果需要设置默认值，可以通过“?=”进行赋值。如果构建过程中需要向Makefile传递额外的变量，可以通过在recipe中设置[EXTRA_OEMAKE](https://www.yoctoproject.org/docs/2.4/ref-manual/ref-manual.html#var-EXTRA_OEMAKE)或[EXTRA_OECONF](https://www.yoctoproject.org/docs/2.4/ref-manual/ref-manual.html#var-EXTRA_OECONF)变量实现。
 
-例如，上文中的`demo`就是一个基于Makefile构建的应用。用户可以对它的recipe进行修改，并通过EXTRA_OEMAKE变量指定安装的目录，来保证eSDK将正确的安装路径传递给Makefile：
+例如，上文中的`demo`就是一个基于Makefile的应用。用户可以修改它的recipe，并通过EXTRA_OEMAKE变量指定安装目录，来保证将正确的安装路径传递给Makefile：
 ```
 $ devtool edit-recipe demo
 # 添加下面这一行
 EXTRA_OEMAKE += "'DESTDIR=${D}'"
 ```
-[这里](https://code.aliyun.com/alios-things/linux-demo-recipe/blob/master/linux-demo_git.bb)提供了一个最基本的recipe供大家参考。
+[这里](https://code.aliyun.com/alios-things/linux-demo-recipe/blob/master/linux-demo_git.bb)提供了一个基本的recipe供大家参考。
 
 #### 添加基于Cmake和Autotools的应用
-除了Makefile之外，eSDK还支持Autotools、CMake等较复杂的构建系统。
-用户可以通过下面的例子来研究`devtool add`为不同构建系统生成的recipe。
+除了Makefile之外，eSDK还支持Autotools、CMake等较复杂的构建系统。`devtool add`可以为不同的构建系统生成recipe，例如：
 ```sh
 # 添加基于cmake的应用
 $ devtool add cmake-demo https://code.aliyun.com/alios-things/linux-demo-cmake.git
@@ -101,10 +100,10 @@ $ devtool build demo
 # 在添加应用之后，构建的镜像直接包含应用
 $ devtool build-image [ core-image-minimal | rpi-hwup-image ]
 ```
-如果源码位于本地目录，eSDK会直接在原有目录下进行构建；而对于远程仓库，eSDK会将源码下载到`alios_sdk/workspace/sources`目录下进行构建。eSDK会在目录下建立`/oe-logs`文件夹，它包含了构建中每个步骤的日志。
+如果源码位于本地目录，eSDK会直接在原有目录下进行构建；而对于远程仓库，eSDK会将源码下载到`alios_sdk/workspace/sources`目录下进行构建。eSDK会在构建目录下建立`oe-logs/`文件夹，它包含了构建中每个步骤的日志。
 
 ### 下载应用
-如果设备或qemu虚拟机上运行有sshd，可以通过`devtool`直接下载应用：
+使用eSDK构建生成的image默认包含sshd，当Qemu或者硬件设备启动并连接到网络后，可以通过`devtool`下载或删除应用。假设目标系统IP地址为`192.168.7.2`：
 ```sh
 # 下载应用
 $ devtool deploy-target -s demo root@192.168.7.2
@@ -118,7 +117,7 @@ $ devtool undeploy-target -s demo root@192.168.7.2
 ```sh
 $ gdbserver 192.168.7.2:2345 demo
 ```
-随后，在host上通过cross-debugger远程调试：
+随后，在host上通过cross-debugger进行远程调试：
 ```sh
 $ source environment-setup-core2-64-alios-linux
 $ $GDB
@@ -141,15 +140,13 @@ $ sudo apt install default-jre xterm rpcbind
 OPTIONS="-i -w"
 ```
 
-下载 [Eclipse for AliOS Things](http://alios-things-linuxsdk.oss-cn-shanghai.aliyuncs.com/eclipse-alios-things.tar.gz)
-
-解压Eclipse
+下载 [Eclipse for AliOS Things](http://alios-things-linuxsdk.oss-cn-shanghai.aliyuncs.com/eclipse-alios-things.tar.gz)并解压到HOME目录：
 ```sh
 $ tar xf eclipse-alios-things.tar.gz
 ```
 
 ### 运行Eclipse
-运行脚本设置SDK的环境变量：
+导入eSDK环境变量：
 
 ```sh
 $ cd ~/alios_sdk
@@ -166,27 +163,27 @@ $ ./eclipse
 ```
 
 ### Eclipse SDK设置
- - 选择`Window`里面的`preference`，再在左侧列表选择`Yocto project SDK`。
- - 在`Cross Compiler Options`中选择`Standalone prebuilt toolchain`。
- - `Toolchain Root Location` 设置为eSDK安装目录，默认安装目录是~/alios_sdk。
- - `Sysroot Location` 设置为[SDK install dir]/tmp/sysroots/[machine]。
- - 前两项设置完成就可以下拉`Target Architecture`设置相应的ARCH。
- - 设置Target Options，选择使用模拟器还是使用真实的硬件。选择使用qemu模拟器需要指定kernel二进制文件的地址。kernel二进制文件位于tmp/deploy/images/[machine]目录，文件名为bzImage-[machine].bin。
+ - 选择`Window -> Preference`，在左侧列表中选择`Yocto project SDK`；
+ - 在`Cross Compiler Options`中选择`Standalone prebuilt toolchain`；
+ - 将`Toolchain Root Location` 设置为eSDK安装目录，默认安装目录为~/alios_sdk；
+ - 将`Sysroot Location` 设置为<SDK install dir>/tmp/sysroots/<MACHINE>；
+ - 前两项设置完成后下拉`Target Architecture`设置相应的ARCH；
+ - 设置Target Options，选择使用模拟器还是使用真实的硬件。选择使用Qemu模拟器需要指定kernel二进制文件的地址。kernel二进制文件位于tmp/deploy/images/<MACHINE>目录，文件名为bzImage-<MACHINE>.bin。
 
-### Eclipse IDE创建应用程序工程
+### Eclipse IDE创建应用工程
 #### 创建Autotool工程
- - 打开`File`，选择`New`，再选择`C project`。 展开`Yocto Project SDK Autotools project`。
- - 选择`Hello world ANSI C Autotools Project`创建工程。工程创建完毕后再在左侧的列表框就可以看见，左键点击工程名，选择 `Reconfigure project`。
- - 在project menu中点击`Build Project`，完成对工程的编译。
+ - 选择`File -> New -> C project`，展开`Yocto Project SDK Autotools project`；
+ - 选择`Hello world ANSI C Autotools Project`创建工程，工程创建完毕后在左侧列表框中点击工程名，选择 `Reconfigure project`；
+ - 选择`Project -> Build Project`，完成对工程的编译。
 
 #### 创建cmake工程
- - 打开`File`，选择`New`，再选择`C project`。 展开`Yocto Project SDK CMake Project`。
- - 选择`Hello world C CMake Project Project`创建工程。工程创建完毕后再在左侧的列表框就可以看见。
- - 在`project`中点击`Build Project`，完成对工程的编译。
+ - 选择`File -> New -> C project`，展开`Yocto Project SDK CMake Project`；
+ - 选择`Hello world C CMake Project Project`创建工程，工程创建完毕后在左侧列表框中可见；
+ - 选择`Project -> Build Project`，完成对工程的编译。
 
 ### 使用Eclipse IDE进行下载和调试
-#### 启动qemu模拟器
-如果Target是真实硬件这部可以忽略。选择`Run`里面的`External Tools`, 在选择`Externel Tools  Configurations`。选择左侧`program`下的配置，对Main选项卡下的Arguments进行配置,将runqemu的第二参数修改为[SDK install dir]/MY_QEMU_ROOTFS/。可以增加一些优化参数比如加上`nographic`，`kvm`。保存后点击run就可以启动qemu模拟器。
+#### 启动Qemu模拟器
+选择`Run -> External Tools -> Externel Tools Configurations`，选择左侧`program`下的配置，对Main选项卡下的Arguments进行配置,将runqemu的第二参数修改为[SDK install dir]/MY_QEMU_ROOTFS/。可以增加一些优化参数比如加上`nographic`，`kvm`。保存后点击run就可以启动Qemu模拟器。
 #### 连接配置
 在`Run`里面选择Debug Configurations...，然后展开左侧的`C/C++ Remote Application`， 可以看到一个gdb_xxxx_alios_linux的列表项，选择后再在右侧的main选项卡中进行设置，新建一个SSH连接，配置好Target IP地址和用户名密码保存。
 #### 配置GDB进行调试
