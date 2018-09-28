@@ -4,9 +4,9 @@
 ### eSDK安装
 eSDK为特定的镜像提供交叉开发工具链、头文件和库、环境配置脚本，以及与yocto环境适配的devtool工具。
 以下eSDK运行在x86_64开发环境中，请选择**右键->链接另存为**下载相应的安装脚本：
-* [For qemux86-64](http://alios-things-linuxsdk.oss-cn-shanghai.aliyuncs.com/alios-glibc-x86_64-core-image-minimal-core2-64-toolchain-ext-1.2.0.sh)(支持Qemu，Image Type：core-image-minimal)
-* [For qemuarm64](http://alios-things-linuxsdk.oss-cn-shanghai.aliyuncs.com/alios-glibc-x86_64-core-image-minimal-aarch64-toolchain-ext-1.2.0.sh)(支持Qemu，Image Type：core-image-minimal)
-* [For Raspberrypi 64bit](http://alios-things-linuxsdk.oss-cn-shanghai.aliyuncs.com/alios-glibc-x86_64-rpi-hwup-image-aarch64-toolchain-ext-1.2.0.sh)(支持Raspberry Pi 3 Model B，Image Type：rpi-hwup-image)
+* [For qemux86-64](http://alios-things-linuxsdk.oss-cn-shanghai.aliyuncs.com/alios-glibc-x86_64-core-image-minimal-core2-64-toolchain-ext-1.2.0.sh) (支持Qemu，Image Type：core-image-minimal)
+* [For qemuarm64](http://alios-things-linuxsdk.oss-cn-shanghai.aliyuncs.com/alios-glibc-x86_64-core-image-minimal-aarch64-toolchain-ext-1.2.0.sh) (支持Qemu，Image Type：core-image-minimal)
+* [For Raspberrypi 64bit](http://alios-things-linuxsdk.oss-cn-shanghai.aliyuncs.com/alios-glibc-x86_64-rpi-hwup-image-aarch64-toolchain-ext-1.2.0.sh) (支持Raspberry Pi 3 Model B，Image Type：rpi-hwup-image)
 
 运行安装脚本，默认会将eSDK安装在~/alios_sdk：
 
@@ -169,51 +169,51 @@ $ ./eclipse
 ```
 
 ### Eclipse SDK设置
- - 选择**`Window -> Preference`**，在左侧导航栏选择**`Yocto project SDK`**；
- - **`Cross Compiler Options`**设置：
-   - 选中单选框**`Standalone prebuilt toolchain`**；
-   - **`Toolchain Root Location：`** 设置eSDK安装目录，默认安装目录为**`~/alios_sdk`**；
-   - **`Sysroot Location`：**设置为**`<SDK install dir>/tmp/sysroots/<MACHINE>`**，例如：`~/alios_sdk/tmp/sysroots/qemux86-64`；
-   - **`Target Architecture`：**点击下拉列表，选择相应的ARCH，例如：`core2-64-alios-linux`；
- - **`Target Options`**选择使用模拟器还是使用真实的硬件：
-   - 如果选择使用Qemu模拟器，需要指定**`Kernel`**文件的地址，**`Kernel`**文件位于**`tmp/deploy/images/<MACHINE>`**目录，文件名为**`bzImage-<MACHINE>.bin`**。例如：`~/alios_sdk/tmp/deploy/images/qemux86-64/bzImage-qemux86-64.bin`。
+ - 选择`Window -> Preference`，在左侧导航栏选择`Yocto project SDK`；
+ - `Cross Compiler Options`设置：
+   - 选中单选框`Standalone prebuilt toolchain`；
+   - `Toolchain Root Location`：设置eSDK安装目录，默认安装目录为`~/alios_sdk`；
+   - `Sysroot Location`：设置为`<SDK install dir>/tmp/sysroots/<MACHINE>`，例如：`~/alios_sdk/tmp/sysroots/qemux86-64`；
+   - `Target Architecture`：点击下拉列表，选择相应的ARCH，例如：`core2-64-alios-linux`；
+ - `Target Options`选择使用模拟器还是使用真实的硬件：
+   - 如果选择使用Qemu模拟器，需要指定Kernel文件的地址，Kernel文件位于`tmp/deploy/images/<MACHINE>`目录，文件名为`bzImage-<MACHINE>.bin`。例如：`~/alios_sdk/tmp/deploy/images/qemux86-64/bzImage-qemux86-64.bin`。
 
 ### Eclipse IDE创建应用工程
 #### 创建Autotool工程
- - 选择**`File -> New -> C project`**；
- - 展开**`Yocto Project SDK Autotools project`**，选择**`Hello world ANSI C Autotools Project`**创建工程；
- - 工程创建完毕后在左侧**`Project Explorer`**中选择工程名，点右键选择**`Reconfigure project`**；
- - 选择**`Project -> Build Project`**，完成对工程的编译。
+ - 选择`File -> New -> C project`；
+ - 展开`Yocto Project SDK Autotools project`，选择`Hello world ANSI C Autotools Project`创建工程；
+ - 工程创建完毕后在左侧`Project Explorer`中选择工程名，点右键选择`Reconfigure project`；
+ - 选择`Project -> Build Project`，完成对工程的编译。
 
 #### 创建cmake工程
- - 选择**`File -> New -> C project`**；
- - 展开**`Yocto Project SDK CMake Project`**，选择**`Hello world C CMake Project Project`**创建工程；
- - 工程创建完毕后在左侧左侧**`Project Explorer`**中选择工程名；
- - 选择**`Project -> Build Project`**，完成对工程的编译。
+ - 选择`File -> New -> C project`；
+ - 展开`Yocto Project SDK CMake Project`，选择`Hello world C CMake Project Project`创建工程；
+ - 工程创建完毕后在左侧左侧`Project Explorer`中选择工程名；
+ - 选择`Project -> Build Project`，完成对工程的编译。
 
 ### 使用Eclipse IDE进行下载和调试
 #### 启动Qemu模拟器
- - 选择**`Run -> External Tools -> Externel Tools Configurations`**；
- - 选择**`Program`**下的**`qemu_*`**配置项，选择**`Main`**选项卡：
-   - **`Arguments`：**将**`runqemu`**命令的第二个参数修改为[eSDK环境设置](#esdk环境设置)小节解压生成的**`<MY_QEMU_ROOTFS>`**目录；可以按需要增加一些参数例如：**`nographic`**，**`kvm`**等；
- - 保存并选择右下方**`run`**按钮启动Qemu模拟器。
+ - 选择`Run -> External Tools -> Externel Tools Configurations`；
+ - 选择`Program`下的`qemu_*`配置项，选择`Main`选项卡：
+   - `Arguments`：将`runqemu`命令的第二个参数修改为[eSDK环境设置](#esdk环境设置)小节解压生成的`<MY_QEMU_ROOTFS>`目录；可以按需要增加一些参数例如：`nographic`，`kvm`等；
+ - 保存并选择右下方`run`按钮启动Qemu模拟器。
 
 #### 调试应用
- - 选择**`Run -> Debug Configurations...`**；
- - 展开**`C/C++ Remote Application`**，选择应用对应的列表项**`*_gdb_*_alios_linux`**，选择**`Main`**选项卡进行设置：
-   - **`C/C++ Application`：**选择**`Search Project`**按钮，选择编译输出的可执行文件；
-   - **`Connection`：**选择**`New`**按钮，新建一个**`SSH`**类型的连接，配置好目标系统的IP地址和用户名密码并保存；
-   - **`Remote Absolute File Path for C/C++ Application`：**指定应用程序在目标系统上的下载位置；
- - 选择**`Debugger`**选项卡：
-   - **`GDB debugger`：**选择eSDK中包含的gdb工具，位于**`tmp/sysroots/x86_64/usr/bin/*-alios-linux`**目录，例如：`~/alios_sdk/tmp/sysroots/x86_64/usr/bin/x86_64-alois-linux/x86_64-alios-linux-gdb`。
- - 保存并选择右下方**`Debug`**按钮进入调试界面：支持断点，变量跟踪和单步执行等常见调试功能。
+ - 选择`Run -> Debug Configurations...`；
+ - 展开`C/C++ Remote Application`，选择应用对应的列表项`*_gdb_*_alios_linux`，选择`Main`选项卡进行设置：
+   - `C/C++ Application`：选择`Search Project`按钮，选择编译输出的可执行文件；
+   - `Connection`：选择`New`按钮，新建一个`SSH`类型的连接，配置好目标系统的IP地址和用户名密码并保存；
+   - `Remote Absolute File Path for C/C++ Application`：指定应用程序在目标系统上的下载位置；
+ - 选择`Debugger`选项卡：
+   - `GDB debugger`：选择eSDK中包含的gdb工具，位于`tmp/sysroots/x86_64/usr/bin/*-alios-linux`目录，例如：`~/alios_sdk/tmp/sysroots/x86_64/usr/bin/x86_64-alois-linux/x86_64-alios-linux-gdb`。
+ - 保存并选择右下方`Debug`按钮进入调试界面：支持断点，变量跟踪和单步执行等常见调试功能。
 
 #### 远程运行应用
- - 选择**`Run -> Run Configurations...`**；
- - 展开**`C/C++ Remote Application`**，选择应用对应的列表项，选择**`Main`**选项卡进行设置：
-   - **`Connection`：**选择上一小节配置好的SSH的连接；
-   - 如果Main选项卡下方出现提示**`Multiple launchers available - Select one ...`**，点击**`Select one...`**，选中复选框**`Use configuration specific settings`**，并选择**`Legacy Remote Create Process Launcher`**作为默认启动器。
- - 保存并选择右下方**`Run`**按钮就可以在目标系统上启动应用，并在Eclipse看到应用的输出。
+ - 选择`Run -> Run Configurations...`；
+ - 展开`C/C++ Remote Application`，选择应用对应的列表项，选择`Main`选项卡进行设置：
+   - `Connection`：选择上一小节配置好的SSH的连接；
+   - 如果Main选项卡下方出现提示`Multiple launchers available - Select one ...`，点击`Select one...`，选中复选框`Use configuration specific settings`，并选择`Legacy Remote Create Process Launcher`作为默认启动器。
+ - 保存并选择右下方`Run`按钮就可以在目标系统上启动应用，并在Eclipse看到应用的输出。
 
 ### 添加Eclipse工程到构建系统
 通过`devtool`把Eclipse开发的应用添加到image中
