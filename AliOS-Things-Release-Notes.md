@@ -1,3 +1,118 @@
+**Release Date: 2018.09**
+
+**Release Version: 1.2.0**
+
+------
+
+**Abstract**
+
+AliOS Things Linux Edition release 1.2.0 has new features added as follows,
+
+**Kernel**
+
+* **_Preempt RT_**
+
+The Real Time Linux project aims at minimizing the amount of kernel code that is non-preemptible (https://wiki.linuxfoundation.org/realtime/start). Full-RT kernel, adopting PREEMPT_RT patch, is customized for RaspberryPi and Rockchip BSPs.
+
+**System**
+
+* **_SysVinit_**
+
+Fix the bug that SysVinit keeps respawning the serial console when UART is disabled on 64-bit Raspberry Pi 3. UARTs can be enabled by setting `ENABLE_UART = "1"` in BUILD_DIR/conf/local.conf.
+* **_Tiny Distro_**
+
+A tiny distribution can be enabled by adding `DISTRO = "alios-tiny"` in BUILD_DIR/conf/local.conf, in which musl libc and busybox are used and kernel is configured for smaller size.
+* **_ADB_**
+
+Add adb tool for rk3308 boards
+* **_NTP_**
+
+Add ntp servers in domain aliyun.com for ntp time synchronization.
+
+**Security**
+
+* **_Keychain_**
+
+keychain SDK is provided with keychain service and irot service in it, which provides secure storage, access control and data migration.  APIs are provided in keychain.h and recipes-keychain/keychain/test/keychain-test-1.1/sec_sst_test_store.c has a demo in it.
+
+**Middleware**
+
+* **_Linkkit_**
+
+Link Platform, provided by Alibaba Cloud, is a professional platform designed for IoT market development. The goal of Link Platform is to provide data path with enhanced security and powerful performance to facilitate communication between devices (e.g. sensor, embedded devices, etc.) and cloud.
+Linkkit SDK included in AliOS Things Linux Edition provides device-side capabilities of the Link Platform. Lots of powerful components are introduced, such as MQTT, CoAP, OTA, etc. With the help of Linkit SDK, it becomes extremely efficiently and conveniently to connect to and communicate with Alibaba cloud.
+
+* **_uMesh_**
+
+uMesh is a wireless mesh network stack implementation with following features:
+  - RF standards independent, currently 802.11/802.15.4/BLE are supported, and more can be supported
+  - Routing mesh, support Tree Topology, Mesh Topology and Layered Tree&Mesh Topology
+  - Self-healing, no single point of failures
+  - Low Power Mode
+  - EAP(Extensible Authentication Protocol) with ID2
+  - Seamless IPv4/IPv6 integration providing Socket programming environment
+
+Major enhancements with this release include:
+  - whitescan issues fix (e.g. memory leak)
+  - add callback to notify upper layer when nodes' status changes
+  - reduce the channel list number to short the period of discovering the network
+  - add cli component for debugging
+  - fill the raw socket header dst field with peer mac for unicast instead of broadcast
+  - add random number before becoming leader to avoid the conflicts
+  - implement umesh_bcast_send and recv interface exposed out
+  - implement keep alive message and leader down/recover sync mechanism
+  - expose out the extended netid set/get APIs
+
+* **_OTA_**
+
+An over-the-air update is the wireless delivery of new software or data to smart devices, especially IoT devices.
+Wireless carriers and OEMs typically use over-the-air (OTA) updates to deploy the new operating systems and the software app to these devices.
+
+Facilitates the following:
+Allows OEMs to repair bugs in new units;
+Allows OEMs to remotely install new software updates, features and services, even after a device has been purchased.
+Support secure download channel and firmware digital signature verification.
+
+How they work:
+IoT devices can receive OTA updates in a variety of ways. With edge-to-cloud OTA updates, a microcontroller receives firmware images from a remote server to update the underlying application.
+Gateway-to-cloud OTA updates use an internet-connected gateway that receives updates from a remote server to update the software app itself, the software app's host environment or the gateway's firmware.
+
+* **_Breeze SDK for WiFi configuration_**
+
+Breeze SDK in AliOS Things Linux Edition introduces an easy and simple way for the WiFi device to obtain AP information through bluetooth connection. Here are the steps on how the Breeze SDK works:
+  - User chooses the device to configure on App
+  - User inputs AP information (SSID/password) on App
+  - User starts the configuration process
+  - App setups bluetooth connection with the WiFi device, and then send the AP information to device
+  - WiFi device finishes obtaining the AP information, and then connects to the specified AP
+
+**Virtualization**
+
+Support for Moby and Beluga are added.
+Moby Docker-compose 1.22.0 added and compose file format 3.7 is supported (docker-compose 1.22 release https://github.com/docker/compose/releases/tag/1.22.0).
+
+Beluga, based on Moby Project, is a Docker compatible container engine aimed at IoT applications. Beluga has comparatively smaller size and higher performance, thus can well adapt to multiple IoT devices with constrained CPU performance, memory space and lower network throughput.
+
+**Hardware**
+
+New hardware platforms supported
+* **_Rochchip_**
+
+  - rockchip-rk3308-evb-aarch32, rockchip-rk3308-smart-voice-a1-aarch32 and rockchip-rk3308-voice-module-aarch32
+  - support Realtek WiFi/Bluetooth dual-mode chip rtl8723ds with customized bluetooth configuration tool rtk_hciattach
+* **_Montage_**
+
+  - support MIPS architecture SoC Montage M88WI6608
+
+**Test**
+
+LTP(Linux Test Project) delivers test suites that validate reliability, robustness, and stability of Linux. (https://github.com/linux-test-project/ltp)
+Customized LTP test suites are provided for Intel, RaspberryPi, rk3308 and Montage M88WI6608.
+
+
+
+
+
 **Release Date: 2018.06**
 
 **Release Version: 1.1.0**
