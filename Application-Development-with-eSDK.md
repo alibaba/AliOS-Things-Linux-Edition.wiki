@@ -176,7 +176,7 @@ $ ./eclipse
    - `Sysroot Location`：设置为`<SDK install dir>/tmp/sysroots/<MACHINE>`，例如：`~/alios_sdk/tmp/sysroots/qemux86-64`；
    - `Target Architecture`：点击下拉列表，选择相应的ARCH，例如：`core2-64-alios-linux`；
  - `Target Options`选择使用模拟器还是使用真实的硬件：
-   - 如果选择使用Qemu模拟器，需要指定Kernel文件的地址，Kernel文件位于`tmp/deploy/images/<MACHINE>`目录，文件名为`bzImage-<MACHINE>.bin`。例如：`~/alios_sdk/tmp/deploy/images/qemux86-64/bzImage-qemux86-64.bin`。
+   - 如果选择使用Qemu模拟器，需要指定Kernel文件的地址，Kernel文件位于`tmp/deploy/images/<MACHINE>`目录，文件名为`[bzImage|Image]-<MACHINE>.bin`。例如：`~/alios_sdk/tmp/deploy/images/qemux86-64/bzImage-qemux86-64.bin`。
 
 ### Eclipse IDE创建应用工程
 #### 创建Autotool工程
