@@ -63,12 +63,12 @@ uMesh is a wireless mesh network stack implementation with following features:
 An over-the-air update is the wireless delivery of new software or data to smart devices, especially IoT devices.
 Wireless carriers and OEMs typically use over-the-air (OTA) updates to deploy the new operating systems and the software app to these devices.
 
-* Facilitates the following:
+ Facilitates the following:
 Allows OEMs to repair bugs in new units;
 Allows OEMs to remotely install new software updates, features and services, even after a device has been purchased.
 Support secure download channel and firmware digital signature verification.
 
-* How they work:
+ How they work:
 IoT devices can receive OTA updates in a variety of ways. With edge-to-cloud OTA updates, a microcontroller receives firmware images from a remote server to update the underlying application.
 Gateway-to-cloud OTA updates use an internet-connected gateway that receives updates from a remote server to update the software app itself, the software app's host environment or the gateway's firmware.
 
