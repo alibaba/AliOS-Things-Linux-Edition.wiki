@@ -4,9 +4,11 @@
 ### eSDK安装
 eSDK为特定的镜像提供交叉开发工具链、头文件和库、环境配置脚本，以及与yocto环境适配的devtool工具。
 以下eSDK运行在x86_64开发环境中，请选择**右键->链接另存为**下载相应的安装脚本：
-* [For qemux86-64](http://alios-things-linuxsdk.oss-cn-shanghai.aliyuncs.com/alios-glibc-x86_64-core-image-minimal-core2-64-toolchain-ext-1.2.0.sh) (支持Qemu，Image Type：core-image-minimal)
-* [For qemuarm64](http://alios-things-linuxsdk.oss-cn-shanghai.aliyuncs.com/alios-glibc-x86_64-core-image-minimal-aarch64-toolchain-ext-1.2.0.sh) (支持Qemu，Image Type：core-image-minimal)
-* [For Raspberrypi 64bit](http://alios-things-linuxsdk.oss-cn-shanghai.aliyuncs.com/alios-glibc-x86_64-rpi-hwup-image-aarch64-toolchain-ext-1.2.0.sh) (支持Raspberry Pi 3 Model B，Image Type：rpi-hwup-image)
+* [For qemux86-64](https://mirrors.aliyun.com/AliOS-Things-Linux-Edition/esdk/alios-glibc-x86_64-core-image-minimal-core2-64-toolchain-ext-1.3.0.sh) (支持Qemu，Image Type：core-image-minimal)
+* [For intel core-i7 x86_64](https://mirrors.aliyun.com/AliOS-Things-Linux-Edition/esdk/alios-glibc-x86_64-core-image-minimal-corei7-64-toolchain-ext-1.3.0.sh)(支持intel core i7 64位CPU，Image Type: core-image-minimal)
+* [For qemuarm64](https://mirrors.aliyun.com/AliOS-Things-Linux-Edition/esdk/alios-glibc-x86_64-core-image-minimal-aarch64-toolchain-ext-1.3.0.sh) (支持Qemu，Image Type：core-image-minimal)
+* [For Raspberrypi 64bit](https://mirrors.aliyun.com/AliOS-Things-Linux-Edition/esdk/alios-glibc-x86_64-rpi-hwup-image-aarch64-toolchain-ext-1.3.0.sh) (支持Raspberry Pi 3 Model B，Image Type：rpi-hwup-image)
+* [For Rockchip rk3308 32bit](https://mirrors.aliyun.com/AliOS-Things-Linux-Edition/esdk/alios-glibc-x86_64-core-image-minimal-armv7vehf-neon-toolchain-ext-1.3.0.sh)(支持瑞芯微rk3308，Image Type: core-image-minimal)
 
 运行安装脚本，默认会将eSDK安装在~/alios_sdk：
 
