@@ -40,6 +40,13 @@ $ runqemu qemux86-64 nographic
 $ runqemu-extract-sdk tmp/deploy/images/qemux86-64/core-image-minimal-qemux86-
 64.tar.bz2 <MY_QEMU_ROOTFS>
 ```
+### 设置package镜像服务器
+针对在安装和编译过程中会遇到package下载过慢的问题，提供了镜像服务器。通过修改安装目录下conf/local.conf来设置，添加以下配置:
+```
+SOURCE_MIRROR_URL ?= "https://mirrors.aliyun.com/AliOS-Things-Linux-Edition/packages"
+INHERIT += "own-mirrors"
+BB_GENERATE_MIRROR_TARBALLS = "1"
+```
 
 ## 基于devtool开发应用
 ### 添加应用
