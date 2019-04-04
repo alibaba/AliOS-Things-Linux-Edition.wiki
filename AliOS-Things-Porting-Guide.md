@@ -6,7 +6,7 @@ The intent of this document is to tell you **_what to follow_** when porting **_
 
 **_AliOS Things Linux Edition_** based on Yocto Project defines its own **_DISTRO-AliOS_**, so you must use **_AliOS_** as default **_DISTRO_**, the default version of basic packages is,
 - **_u-boot-2017.09_**(meta-yp/meta/recipes-bsp/u-boot/u-boot_2017.09.bb, you can use **_u-boot_2017.09.bbappend_** to modify it)
-- **_linux-yocto-4.9.49_**(meta-yp/meta/recipes-kernel/linux/linux-yocto_4.9.bb, you can use **_linux-yocto_4.9.bbappend_** to modify it)
+- **_linux-yocto-4.9.49 and linux-yocto-4.9.155_**(meta-yp/meta/recipes-kernel/linux/linux-yocto_4.9.bb, you can use **_linux-yocto_4.9.bbappend_** to modify it)
 - **_glibc-2.24_**(meta-core/meta-base/recipes-core/glibc/glibc_2.24.bb)
 - **_gcc-6.3_**(meta-yp/meta/recipes-devtools/gcc/libgcc_6.3.bb)
 
